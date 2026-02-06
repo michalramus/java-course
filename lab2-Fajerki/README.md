@@ -1,5 +1,7 @@
 # lab2-Fajerki - Holes and Covers Problem
 
+**Author:** Michał Ramus
+
 A Java application that solves the holes and covers problem - an algorithmic challenge involving geometric calculations to determine optimal cover placement for holes.
 
 ## Description

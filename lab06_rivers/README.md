@@ -1,5 +1,7 @@
 # River Network Simulation System
 
+**Author:** Michał Ramus
+
 A distributed system simulating a river network with retention basins, river sections, and environmental conditions using TCP/IP socket communication.
 
 ## System Architecture

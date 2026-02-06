@@ -1,5 +1,7 @@
 # lab04_visualizer - Maritime Visualization System
 
+**Author:** Michał Ramus
+
 A multi-module JavaFX application for visualizing maritime data including ships, ports, and vessel information with HTTP API integration.
 
 ## Description

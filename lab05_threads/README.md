@@ -1,5 +1,7 @@
 # lab05_threads - Multithreading Visualization
 
+**Author:** Michał Ramus
+
 A JavaFX application demonstrating multithreading concepts with visual representation of concurrent execution patterns.
 
 ## Description

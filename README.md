@@ -67,3 +67,6 @@ Refer to individual project READMEs for specific run instructions:
 - Projects use various Java features including: OOP, algorithms, concurrency, networking, GUI development, RMI
 - Some projects demonstrate the same concepts using different technologies (e.g., lab06 vs lab07)
 - All projects are Maven-based for easy dependency management
+
+## Author
+- Michał Ramus

@@ -1,5 +1,7 @@
 # River Network Simulation System - RMI Version
 
+**Author:** Michał Ramus
+
 This project implements a distributed river network simulation system using Java RMI (Remote Method Invocation) instead of TCP sockets.
 
 ## System Architecture

@@ -1,5 +1,7 @@
 # 1zabawki - Toys Application
 
+**Author:** Michał Ramus
+
 A simple Java application demonstrating basic Object-Oriented Programming concepts using a toys domain model.
 
 ## Description

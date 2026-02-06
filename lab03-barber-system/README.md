@@ -1,5 +1,7 @@
 # lab03-barber-system - Barber Shop Management System
 
+**Author:** Michał Ramus
+
 A distributed barber shop management system with role-based access control, SQLite database persistence, and concurrent operations handling.
 
 ## Description
