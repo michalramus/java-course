@@ -1,0 +1,111 @@
+During the laboratory classes, an application operating in a distributed environment should be built, using TCP/IP sockets handled via the ServerSocket and Socket classes for communication. More precisely, a small system should be implemented, consisting of subsystems running in parallel (on one or several different computers). It is assumed that the system will act as a simulator of a river network with retention basins (with discretized time).
+
+The inflow of water to a given basin results from how much water is carried by the river sections flowing into that basin. A given river section carries as much water as flows out of the upstream basin (if such exists) plus the amount of water brought by atmospheric precipitation occurring in its catchment area. For simplicity, it may be assumed that water flowing out of a basin appears at the end of a river section with a delay and in the same volume as that which left the basin. The delay is assumed to be proportional to the length of the river section and is expressed in hours (h). The moving “wave” is vertical, meaning the water level rises instantaneously. Water from atmospheric precipitation also appears “instantaneously.” Flow rates are expressed in m³/s.
+
+Each retention basin i has a defined maximum capacity Vᵢ. It is also equipped with gates, whose opening or closing allows control of the water discharge dᵢ (m³/s). The filling level of a given basin can be calculated at time intervals based on the amount of water previously present and the difference between inflow and discharge. In the event of basin overflow, the discharge is set equal to the inflow.
+
+To make such a simulation possible, the following assumptions are adopted:
+
+Retention Basin (RetentionBasin)
+
+A separate application that:
+
+simulates the operation of a retention basin;
+
+is parameterized by maximum volume, its own port number, the host and port number of the control center, and the host and port number of the incoming river section supplying it with water (there may be more than one such section);
+
+receives information about water inflow from incoming river section(s);
+
+sends information about water outflow to the outgoing river section;
+
+allows control of the gates;
+
+exposes the IRetentionBasin interface on a given port with the following methods:
+
+int getWaterDischarge() – returns information about water discharge,
+
+long getFillingPercentage() – returns information about basin filling in percent,
+
+void setWaterDischarge(int waterDischarge) – sets the water discharge rate,
+
+void setWaterInflow(int waterInflow, int port) – sets the water inflow from a river section operating on the specified port (the port number acts as an identifier),
+
+void assignRiverSection(int port, string host) – sets the host and port of the outgoing river section;
+
+uses the interface of the outgoing river section to pass information about the actual water discharge;
+
+uses the interface of incoming river sections to pass information about its own port (there may be more than one such section), in other words, the basin “registers itself” with the incoming river sections;
+
+uses the control center interface to pass information about its own port.
+
+River Section (RiverSection)
+
+A separate application that:
+
+simulates the behavior of a river section;
+
+is parameterized by a delay value, its own port number, the host and port number of the environment, and the host and port of the basin at its input (to be able to “register itself” with that basin as an outgoing river section);
+
+receives information about the actual water discharge from the upstream basin;
+
+sends information about water inflow to the downstream basin;
+
+exposes the IRiverSection interface on a given port with the following methods:
+
+void setRealDischarge(int realDischarge) – sets the actual water discharge from the basin located at the beginning of the river section,
+
+void setRainfall(int rainfall) – sets the amount of atmospheric precipitation,
+
+void assignRetentionBasin(int port, string host) – sets the host and port of the retention basin at the output;
+
+uses the interface of the downstream basin to pass information about the current water inflow;
+
+uses the environment interface to pass information about its own port.
+
+Environment (Environment)
+
+A separate application that:
+
+is responsible for generating atmospheric precipitation on river sections;
+
+exposes the IEnvironment interface on a given port with the method:
+
+void assignRiverSection(int port, string host) – sets the host and port of a river section (the river section registers itself with the Environment);
+
+uses river section interfaces to pass them information about current precipitation.
+
+Control Center (ControlCenter)
+
+A separate application that:
+
+allows monitoring of basin filling levels and control of their gates;
+
+exposes the IControlCenter interface on a given port with the method:
+
+void assignRetentionBasin(int port, string host) – sets the host and port of a retention basin (there may be several basins);
+
+uses retention basin interfaces to read their filling levels and water discharge and to set the water discharge.
+
+Communication between system components is to be performed using TCP/IP sockets. To invoke a method of a given interface, a text-encoded request must be sent in the following form:
+
+digit excluding zero = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+digit                = "0" | digit excluding zero ;
+positive integer     = digit excluding zero, { digit } ;
+
+host = positive integer, ".", positive integer, ".", positive integer, ".", positive integer ;
+get method = "gwd" | "gfp" ;
+set method = "swd:", positive integer
+           | "swi:", positive integer, ",", positive integer
+           | "srd:", positive integer
+           | "srf:", positive integer ;
+assign method = "arb:", positive integer, ",", host
+              | "ars:", positive integer, ",", host ;
+
+request = get method | set method | assign method ;
+
+response = { positive integer } ;
+
+
+Use lombok, create package with classes which are shared between all components of the system, containing interfaces and any necessary data structures.
+Use JavaFX to create a simple GUI for the Control Center application, allowing users to monitor basin filling levels and control gate discharges visually.
+Configuration of each component (e.g., port numbers, host addresses, maximum basin capacities) should be done via external configuration files with path provided as command-line arguments.

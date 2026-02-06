@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ovh.ramus.lab05_threads.ThreadsController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <center>
+        <GridPane fx:id="boardGrid" hgap="2" vgap="2" />
+    </center>
+
+    <left>
+        <VBox spacing="8">
+            <HBox spacing="6">
+                <Button fx:id="startBtn" text="Start" onAction="#onStart" />
+                <Button fx:id="stopBtn" text="Stop" onAction="#onStop" />
+            </HBox>
+            <HBox spacing="6">
+                <Label text="Board Width:"/>
+                <javafx.scene.control.TextField fx:id="boardWidthField" prefWidth="50" text="10"/>
+            </HBox>
+            <HBox spacing="6">
+                <Label text="Board Height:"/>
+                <javafx.scene.control.TextField fx:id="boardHeightField" prefWidth="50" text="10"/>
+            </HBox>
+            <HBox spacing="6">
+                <Label text="Time Scaler:"/>
+                <javafx.scene.control.TextField fx:id="timeScalerField" prefWidth="50" text="1"/>
+            </HBox>
+            <Label text="Legend: S=Searcher, P=Pusher, H=SHooter, T=Treasure"/>
+        </VBox>
+    </left>
+
+    <right>
+        <VBox fx:id="statusBox" spacing="6" />
+    </right>
+
+</BorderPane>

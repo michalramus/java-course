@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ovh.ramus.lab04_visualizer_gui.MaritimeController"
+            prefHeight="700.0" prefWidth="1000.0">
+    
+    <!-- Top: Title and Filters -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #f0f0f0; -fx-padding: 15;">
+            <Label text="Maritime Transport Data Visualizer" 
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100" prefWidth="120"/>
+                    <ColumnConstraints minWidth="150" prefWidth="200"/>
+                    <ColumnConstraints minWidth="100" prefWidth="120"/>
+                    <ColumnConstraints minWidth="150" prefWidth="200"/>
+                </columnConstraints>
+                
+                <!-- Port Selection -->
+                <Label text="Port:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="portComboBox" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                         prefWidth="200"/>
+                
+                <!-- Ship Type Selection -->
+                <Label text="Ship Type:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="shipTypeComboBox" GridPane.columnIndex="3" GridPane.rowIndex="0" 
+                         prefWidth="200"/>
+                
+                <!-- Start Year -->
+                <Label text="Start Year:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Spinner fx:id="startYearSpinner" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                        prefWidth="200" editable="true"/>
+                
+                <!-- End Year -->
+                <Label text="End Year:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Spinner fx:id="endYearSpinner" GridPane.columnIndex="3" GridPane.rowIndex="1" 
+                        prefWidth="200" editable="true"/>
+                
+                <!-- Chart Type -->
+                <Label text="Chart Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="chartTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="2" 
+                         prefWidth="200" onAction="#onChartTypeChanged"/>
+                
+                <!-- Fetch Button -->
+                <Button fx:id="fetchButton" text="Fetch Data" GridPane.columnIndex="3" 
+                       GridPane.rowIndex="2" onAction="#onFetchData" 
+                       style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"
+                       prefWidth="200"/>
+            </GridPane>
+        </VBox>
+    </top>
+    
+    <!-- Center: Chart -->
+    <center>
+        <BarChart fx:id="shipChart" legendVisible="true">
+            <xAxis>
+                <CategoryAxis fx:id="xAxis" label="Category"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis fx:id="yAxis" label="Number of Ships" 
+                           side="LEFT" autoRanging="true"/>
+            </yAxis>
+            <BorderPane.margin>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </BorderPane.margin>
+        </BarChart>
+    </center>
+    
+    <!-- Bottom: Status Bar -->
+    <bottom>
+        <HBox style="-fx-background-color: #e0e0e0; -fx-padding: 10;">
+            <Label text="Status: "/>
+            <Label fx:id="statusLabel" text="Ready" 
+                   style="-fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
